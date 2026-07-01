@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Baloo+2:wght@500;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Luckiest Guy", "Baloo 2", cursive;
+  --font-body: "Baloo 2", "Segoe UI", sans-serif;
+
+  --color-poke-yellow: #ffcb05;
+  --color-poke-yellow-dark: #f2b807;
+  --color-poke-blue: #2a75bb;
+  --color-poke-blue-dark: #1e4e8c;
+  --color-poke-red: #ee1515;
+  --color-poke-red-dark: #cc0000;
+  --color-poke-gold: #b3a125;
+  --color-poke-cream: #fff6db;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.35), transparent 45%),
+    linear-gradient(160deg, var(--color-poke-blue) 0%, var(--color-poke-blue-dark) 55%, #10254a 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #1c1c1c;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.text-outline {
+  -webkit-text-stroke: 2px #1e4e8c;
+  paint-order: stroke fill;
+}
+
+.pokeball-spin {
+  animation: pokeball-spin 1s linear infinite;
+}
+
+@keyframes pokeball-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, transparent 60%);
+  transform: translateX(-120%);
+  animation: shine 3.5s ease-in-out infinite;
+}
+
+@keyframes shine {
+  60% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
